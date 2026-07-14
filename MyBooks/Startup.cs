@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using MyBooks.Data;
+using MyBooks.Data.Services;
 
 namespace MyBooks;
 
@@ -23,6 +24,9 @@ public class Startup
 
         //Configure DBContext with SQL
         services.AddDbContext<AppDbContext>(options => options.UseSqlServer(ConnectionString));
+
+        // Configure the Services
+        services.AddTransient<BooksService>();
 
         services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "my_books", Version = "v1" }); });
     }
