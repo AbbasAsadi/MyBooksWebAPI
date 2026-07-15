@@ -36,17 +36,31 @@ public class BooksService(AppDbContext _context)
     }
 
     public List<Book> GetAllBooks() => _context.Books.ToList();
-    public Book? GetBookById(int bookId) => _context.Books.FirstOrDefault(book => book.Id == bookId);
+
+    public BookWithAuthorsVM? GetBookById(int bookId) =>
+        _context.Books.Where(book => book.Id == bookId).Select<Book, BookWithAuthorsVM>(book =>
+            new BookWithAuthorsVM()
+            {
+                Title = book.Title,
+                Description = book.Description,
+                IsRead = book.IsRead,
+                DateRead = book.IsRead ? book.DateRead!.Value : null,
+                Rate = book.IsRead ? book.Rate!.Value : null,
+                Genre = book.Genre,
+                CoverUrl = book.CoverUrl,
+                PublisherName = book.Publisher.Name,
+                AuthorNames = book.Book_Authors.Select(n => n.Author.FullName).ToList()
+            }).FirstOrDefault();
 
     public Book? UpdateBookById(int bookId, BookVM book)
     {
-        var _book = GetBookById(bookId);
+        var _book = _GetBookById(bookId);
         if (_book == null) return _book;
         _book.Title = book.Title;
         _book.Description = book.Description;
         _book.IsRead = book.IsRead;
-        _book.DateRead = book.IsRead ? book.DateRead.Value : null;
-        _book.Rate = book.IsRead ? book.Rate.Value : null;
+        if (book.DateRead != null) _book.DateRead = book.IsRead ? book.DateRead.Value : null;
+        if (book.Rate != null) _book.Rate = book.IsRead ? book.Rate.Value : null;
         _book.Genre = book.Genre;
         _book.CoverUrl = book.CoverUrl;
 
@@ -57,9 +71,11 @@ public class BooksService(AppDbContext _context)
 
     public void DeleteBookById(int bookId)
     {
-        var _book = GetBookById(bookId);
+        var _book = _GetBookById(bookId);
         if (_book == null) return;
         _context.Books.Remove(_book);
         _context.SaveChanges();
     }
+
+    private Book? _GetBookById(int bookId) => _context.Books.FirstOrDefault(book => book.Id == bookId);
 }
