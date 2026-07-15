@@ -27,6 +27,8 @@ public class Startup
 
         // Configure the Services
         services.AddTransient<BooksService>();
+        services.AddTransient<AuthorService>();
+        services.AddTransient<PublisherService>();
 
         services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "my_books", Version = "v1" }); });
     }
@@ -49,6 +51,6 @@ public class Startup
 
         app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
 
-        AppDbInitializer.Seed(app);
+        // AppDbInitializer.Seed(app);
     }
 }
