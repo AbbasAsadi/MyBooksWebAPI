@@ -8,10 +8,17 @@ namespace MyBooks.Controller;
 [ApiController]
 public class AuthorController(AuthorService authorService) : ControllerBase
 {
- [HttpPost("add-author")]
- public IActionResult AddBook([FromBody] AuthorVM author)
- {
-  authorService.AddAuthor(author);
-  return Ok();
- }
+    [HttpPost("add-author")]
+    public IActionResult AddBook([FromBody] AuthorVM author)
+    {
+        authorService.AddAuthor(author);
+        return Ok();
+    }
+
+    [HttpGet("get-author-with-books-by-id/{id}")]
+    public IActionResult GetAuthorWithBooks(int id)
+    {
+        var response = authorService.GetAuthorWithBookVM(id);
+        return Ok(response);
+    }
 }

@@ -15,4 +15,13 @@ public class AuthorService(AppDbContext context)
         context.SaveChanges();
     }
 
+    public AuthorWithBookVM GetAuthorWithBookVM(int authorId)
+    {
+        return context.Authors.Where(n => n.Id == authorId).Select(n => new AuthorWithBookVM()
+            {
+                FullName = n.FullName,
+                BookTitles = n.Book_Authors.Select(n => n.Book.Title).ToList()
+            }
+        ).FirstOrDefault();
+    }
 }
