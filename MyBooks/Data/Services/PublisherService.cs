@@ -52,7 +52,7 @@ public class PublisherService(AppDbContext context)
             .OrderBy(publisher => publisher.Name)
             .ToList();
 
-        if (!searchString.IsNullOrEmpty())
+        if (!string.IsNullOrEmpty(searchString))
         {
             allPublisher = allPublisher
                 .Where(publisher =>
@@ -63,7 +63,7 @@ public class PublisherService(AppDbContext context)
                 ).ToList();
         }
 
-        if (!sortBy.IsNullOrEmpty())
+        if (!string.IsNullOrEmpty(sortBy))
         {
             switch (sortBy)
             {

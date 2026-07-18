@@ -7,7 +7,7 @@ namespace MyBooks.Controller;
 
 [Route("api/[controller]")]
 [ApiController]
-public class PublisherController(PublisherService publisherService) : ControllerBase
+public class PublisherController(PublisherService publisherService, ILogger<PublisherController> _logger) : ControllerBase
 {
     [HttpPost("add-publisher")]
     public IActionResult AddBook([FromBody] PublisherVM publisher)
@@ -57,6 +57,7 @@ public class PublisherController(PublisherService publisherService) : Controller
     {
         try
         {
+            _logger.LogInformation("Getting all publishers");
             var result = publisherService.GetAllPublishers(sortBy, searchString, page);
             return Ok(result);
         }

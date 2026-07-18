@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using MyBooks.Data;
@@ -29,7 +30,11 @@ public class Startup
         services.AddTransient<BooksService>();
         services.AddTransient<AuthorService>();
         services.AddTransient<PublisherService>();
-
+        // services.AddApiVersioning(o =>
+        // {
+            // o.DefaultApiVersion = new ApiVersion(1, 0);
+            // o.AssumeDefaultVersionWhenUnspecified = true;
+        // });
         services.AddSwaggerGen(c => { c.SwaggerDoc("v1", new OpenApiInfo { Title = "my_books", Version = "v1" }); });
     }
 
