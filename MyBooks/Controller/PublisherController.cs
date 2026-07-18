@@ -51,4 +51,19 @@ public class PublisherController(PublisherService publisherService) : Controller
         publisherService.DeletePublisherById(publisherId);
         return Ok();
     }
+
+    [HttpGet("get-all-publishers")]
+    public IActionResult GetAllPublishers(string? sortBy, string? searchString, int page)
+    {
+        try
+        {
+            var result = publisherService.GetAllPublishers(sortBy, searchString, page);
+            return Ok(result);
+        }
+        catch (Exception e)
+        {
+            return BadRequest("Sorry, We could not load the publishers");
+        }
+
+    }
 }

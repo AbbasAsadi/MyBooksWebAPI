@@ -1,4 +1,6 @@
+using Microsoft.IdentityModel.Tokens;
 using MyBooks.Data.Models;
+using MyBooks.Data.Paging;
 using MyBooks.Data.Services.ViewModels;
 
 namespace MyBooks.Data.Services;
@@ -17,7 +19,8 @@ public class PublisherService(AppDbContext context)
         return _publisher;
     }
 
-    public Publisher? GetPublisherById(int publisherId) => context.Publishers.FirstOrDefault(publisher => publisher.Id == publisherId);
+    public Publisher? GetPublisherById(int publisherId) =>
+        context.Publishers.FirstOrDefault(publisher => publisher.Id == publisherId);
 
     public PublisherWithBookAndAuthorVM GetPublisherData(int publisherId)
     {
@@ -41,6 +44,41 @@ public class PublisherService(AppDbContext context)
             context.Publishers.Remove(publisher);
             context.SaveChanges();
         }
+    }
 
+    public List<Publisher> GetAllPublishers(string? sortBy, string? searchString, int page)
+    {
+        var allPublisher = context.Publishers
+            .OrderBy(publisher => publisher.Name)
+            .ToList();
+
+        if (!searchString.IsNullOrEmpty())
+        {
+            allPublisher = allPublisher
+                .Where(publisher =>
+                    publisher.Name.Contains(
+                        searchString,
+                        StringComparison.CurrentCultureIgnoreCase
+                    )
+                ).ToList();
+        }
+
+        if (!sortBy.IsNullOrEmpty())
+        {
+            switch (sortBy)
+            {
+                case "name-desc":
+                    allPublisher = allPublisher.OrderByDescending(publisher => publisher.Name).ToList();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        // Paging
+        const int pageSize = 5;
+        allPublisher = PaginatedList<Publisher>.Create(allPublisher.AsQueryable(), page, pageSize);
+
+        return allPublisher;
     }
 }
