@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using MyBooks.ActionResults;
 using MyBooks.Data.Services;
 using MyBooks.Data.Services.ViewModels;
 
@@ -23,12 +24,25 @@ public class PublisherController(PublisherService publisherService) : Controller
     }
 
     [HttpGet("get-publisher-id/{publisherId}")]
-    public IActionResult GetPublisherById([FromRoute] int publisherId)
+    public CustomActionResult GetPublisherById([FromRoute] int publisherId)
     {
         var response = publisherService.GetPublisherById(publisherId);
         if (response == null)
-            return NotFound();
-        return Ok(response);
+        {
+            var responseObj = new CustomActionResultVM
+            {
+                Exception = new Exception("No publisher with id: " + publisherId),
+            };
+            return new CustomActionResult(responseObj);
+        }
+        else
+        {
+            var responseObj = new CustomActionResultVM
+            {
+                Publisher = response
+            };
+            return new CustomActionResult(responseObj);
+        }
     }
 
     [HttpDelete("delete-publisher-by-id/{publisherId}")]
