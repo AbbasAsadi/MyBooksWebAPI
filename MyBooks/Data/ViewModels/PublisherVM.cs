@@ -1,4 +1,4 @@
-namespace MyBooks.Data.Services.ViewModels;
+namespace MyBooks.Data.ViewModels;
 
 public class PublisherVM
 {

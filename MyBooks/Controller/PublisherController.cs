@@ -1,19 +1,32 @@
 using Microsoft.AspNetCore.Mvc;
 using MyBooks.ActionResults;
 using MyBooks.Data.Services;
-using MyBooks.Data.Services.ViewModels;
+using MyBooks.Data.ViewModels;
+using MyBooks.Exception;
 
 namespace MyBooks.Controller;
 
 [Route("api/[controller]")]
 [ApiController]
-public class PublisherController(PublisherService publisherService, ILogger<PublisherController> _logger) : ControllerBase
+public class PublisherController(PublisherService publisherService, ILogger<PublisherController> _logger)
+    : ControllerBase
 {
     [HttpPost("add-publisher")]
-    public IActionResult AddBook([FromBody] PublisherVM publisher)
+    public IActionResult AddPublisher([FromBody] PublisherVM publisher)
     {
-        var newPublisher = publisherService.AddPublisher(publisher);
-        return Created(nameof(AddBook), newPublisher);
+        try
+        {
+            var newPublisher = publisherService.AddPublisher(publisher);
+            return Created(nameof(AddPublisher), newPublisher);
+        }
+        catch (PublisherNameException e)
+        {
+            return BadRequest($"{e.Message}, Publisher name:  {e.PublisherName}");
+        }
+        catch (System.Exception e)
+        {
+            return BadRequest(e.Message);
+        }
     }
 
     [HttpGet("get-publisher-books-with-authors/{publisherId}")]
@@ -31,7 +44,7 @@ public class PublisherController(PublisherService publisherService, ILogger<Publ
         {
             var responseObj = new CustomActionResultVM
             {
-                Exception = new Exception("No publisher with id: " + publisherId),
+                Exception = new System.Exception("No publisher with id: " + publisherId),
             };
             return new CustomActionResult(responseObj);
         }
@@ -48,8 +61,15 @@ public class PublisherController(PublisherService publisherService, ILogger<Publ
     [HttpDelete("delete-publisher-by-id/{publisherId}")]
     public IActionResult DeletePublisherById(int publisherId)
     {
-        publisherService.DeletePublisherById(publisherId);
-        return Ok();
+        try
+        {
+            publisherService.DeletePublisherById(publisherId);
+            return Ok();
+        }
+        catch (System.Exception e)
+        {
+            return BadRequest(e.Message);
+        }
     }
 
     [HttpGet("get-all-publishers")]
@@ -61,10 +81,9 @@ public class PublisherController(PublisherService publisherService, ILogger<Publ
             var result = publisherService.GetAllPublishers(sortBy, searchString, page);
             return Ok(result);
         }
-        catch (Exception e)
+        catch (System.Exception e)
         {
             return BadRequest("Sorry, We could not load the publishers");
         }
-
     }
 }

@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using MyBooks.Data.Services.ViewModels;
+using MyBooks.Data.ViewModels;
 
 namespace MyBooks.ActionResults;
 
@@ -7,6 +7,7 @@ public class CustomActionResult(CustomActionResultVM result) : IActionResult
 {
     private readonly CustomActionResultVM _result = result;
 
+    public CustomActionResultVM Value => result;
 
     public async Task ExecuteResultAsync(ActionContext context)
     {

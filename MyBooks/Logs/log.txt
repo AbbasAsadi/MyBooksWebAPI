@@ -1,0 +1,134 @@
+2026-07-18 19:24:55.177 +05:30 [INF] Now listening on: http://localhost:5130
+2026-07-18 19:24:55.193 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-18 19:24:55.193 +05:30 [INF] Hosting environment: Development
+2026-07-18 19:24:55.193 +05:30 [INF] Content root path: /Users/abbas/RiderProjects/MyBooks/MyBooks
+2026-07-18 19:24:56.363 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.html - null null
+2026-07-18 19:24:56.667 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.html - 304 null null 304.1304ms
+2026-07-18 19:24:57.148 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:24:57.148 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.css - null null
+2026-07-18 19:24:57.149 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - null null
+2026-07-18 19:24:57.152 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:24:57.152 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:24:57.154 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 2.7111ms
+2026-07-18 19:24:57.169 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - 304 null null 22.846ms
+2026-07-18 19:24:57.169 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.css - 304 null null 20.69ms
+2026-07-18 19:24:57.169 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 17.777ms
+2026-07-18 19:24:57.179 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 32.532ms
+2026-07-18 19:24:57.609 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:24:57.611 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 1.989ms
+2026-07-18 19:24:57.612 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:24:57.612 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 0.43ms
+2026-07-18 19:24:57.615 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:24:57.615 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 0.3237ms
+2026-07-18 19:24:57.856 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - null null
+2026-07-18 19:24:57.952 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Conflicting method/path combination "GET api/v{version}/Test/get-test-data" for actions - MyBooks.Controller.v2.TestController.Get (MyBooks), MyBooks.Controller.v1.TestController.Get (MyBooks). Actions require a unique method/path combination for Swagger/OpenAPI 2.0 and 3.0. Use ConflictingActionsResolver as a workaround or provide your own implementation of PathGroupSelector.
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.PrepareGenerateOperation(IGrouping`2 group)
+   at System.Linq.Enumerable.IteratorSelectIterator`2.MoveNext()
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository, Func`4 operationsGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerAsync(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-07-18 19:24:57.969 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - 500 null text/plain; charset=utf-8 113.3897ms
+2026-07-18 19:25:20.876 +05:30 [INF] Application is shutting down...
+2026-07-18 19:25:23.812 +05:30 [INF] Now listening on: http://localhost:5130
+2026-07-18 19:25:23.829 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-18 19:25:23.829 +05:30 [INF] Hosting environment: Development
+2026-07-18 19:25:23.829 +05:30 [INF] Content root path: /Users/abbas/RiderProjects/MyBooks/MyBooks
+2026-07-18 19:25:24.410 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.html - null null
+2026-07-18 19:25:24.509 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.html - 304 null null 100.1271ms
+2026-07-18 19:25:24.607 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - null null
+2026-07-18 19:25:24.608 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:25:24.615 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:25:24.615 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.css - null null
+2026-07-18 19:25:24.627 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:25:24.636 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - 304 null null 33.5802ms
+2026-07-18 19:25:24.636 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 8.2171ms
+2026-07-18 19:25:24.636 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 21.2807ms
+2026-07-18 19:25:24.636 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.css - 304 null null 21.5405ms
+2026-07-18 19:25:24.645 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 37.6864ms
+2026-07-18 19:25:25.102 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:25:25.103 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:25:25.104 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 1.0939ms
+2026-07-18 19:25:25.105 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:25:25.105 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 1.2736ms
+2026-07-18 19:25:25.106 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 0.5573ms
+2026-07-18 19:25:25.300 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - null null
+2026-07-18 19:25:25.406 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+Swashbuckle.AspNetCore.SwaggerGen.SwaggerGeneratorException: Conflicting method/path combination "GET api/v{version}/Test/get-test-data" for actions - MyBooks.Controller.v2.TestController.Get (MyBooks), MyBooks.Controller.v1.TestController.Get (MyBooks). Actions require a unique method/path combination for Swagger/OpenAPI 2.0 and 3.0. Use ConflictingActionsResolver as a workaround or provide your own implementation of PathGroupSelector.
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.PrepareGenerateOperation(IGrouping`2 group)
+   at System.Linq.Enumerable.IteratorSelectIterator`2.MoveNext()
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GenerateOperationsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository, Func`4 operationsGenerator)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GeneratePathsAsync(OpenApiDocument document, IEnumerable`1 apiDescriptions, SchemaRepository schemaRepository)
+   at Swashbuckle.AspNetCore.SwaggerGen.SwaggerGenerator.GetSwaggerAsync(String documentName, String host, String basePath)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-07-18 19:25:25.416 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - 500 null text/plain; charset=utf-8 116.1382ms
+2026-07-18 19:25:38.561 +05:30 [INF] Application is shutting down...
+2026-07-18 19:25:46.879 +05:30 [INF] Now listening on: http://localhost:5130
+2026-07-18 19:25:46.915 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-18 19:25:46.915 +05:30 [INF] Hosting environment: Development
+2026-07-18 19:25:46.915 +05:30 [INF] Content root path: /Users/abbas/RiderProjects/MyBooks/MyBooks
+2026-07-18 19:25:47.513 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.html - null null
+2026-07-18 19:25:47.891 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.html - 304 null null 390.1268ms
+2026-07-18 19:25:48.098 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.css - null null
+2026-07-18 19:25:48.100 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:25:48.101 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:25:48.103 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:25:48.108 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 4.7448ms
+2026-07-18 19:25:48.133 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.css - 304 null null 39.6196ms
+2026-07-18 19:25:48.136 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 37.9815ms
+2026-07-18 19:25:48.141 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 43.6834ms
+2026-07-18 19:25:48.161 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - null null
+2026-07-18 19:25:48.162 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - 304 null null 1.5835ms
+2026-07-18 19:25:48.800 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - null null
+2026-07-18 19:25:48.811 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-18 19:25:48.812 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 1.3625ms
+2026-07-18 19:25:48.811 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-18 19:25:48.821 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 10.1072ms
+2026-07-18 19:25:48.929 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-18 19:25:48.931 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 2.2565ms
+2026-07-18 19:25:49.177 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 383.6121ms
+2026-07-18 19:25:57.948 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/api/Publisher/get-all-publishers - null null
+2026-07-18 19:25:57.953 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-07-18 19:25:57.974 +05:30 [INF] Executing endpoint 'MyBooks.Controller.PublisherController.GetAllPublishers (MyBooks)'
+2026-07-18 19:25:57.987 +05:30 [INF] Route matched with {action = "GetAllPublishers", controller = "Publisher"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult GetAllPublishers(System.String, System.String, Int32) on controller MyBooks.Controller.PublisherController (MyBooks).
+2026-07-18 19:25:58.074 +05:30 [INF] Executing action method MyBooks.Controller.PublisherController.GetAllPublishers (MyBooks) - Validation state: "Valid"
+2026-07-18 19:25:58.075 +05:30 [INF] Getting all publishers
+2026-07-18 19:25:59.222 +05:30 [INF] Executed DbCommand (105ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[Id], [p].[Name]
+FROM [Publishers] AS [p]
+ORDER BY [p].[Name]
+2026-07-18 19:25:59.268 +05:30 [INF] Executed action method MyBooks.Controller.PublisherController.GetAllPublishers (MyBooks), returned result Microsoft.AspNetCore.Mvc.OkObjectResult in 1192.4476ms.
+2026-07-18 19:25:59.272 +05:30 [INF] Executing OkObjectResult, writing value of type 'MyBooks.Data.Paging.PaginatedList`1[[MyBooks.Data.Models.Publisher, MyBooks, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-18 19:25:59.289 +05:30 [INF] Executed action MyBooks.Controller.PublisherController.GetAllPublishers (MyBooks) in 1300.383ms
+2026-07-18 19:25:59.289 +05:30 [INF] Executed endpoint 'MyBooks.Controller.PublisherController.GetAllPublishers (MyBooks)'
+2026-07-18 19:25:59.293 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/api/Publisher/get-all-publishers - 200 null application/json; charset=utf-8 1344.9083ms
+2026-07-19 12:06:28.961 +05:30 [INF] Application is shutting down...
+2026-07-19 17:34:46.466 +05:30 [INF] Now listening on: http://localhost:5130
+2026-07-19 17:34:46.486 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-19 17:34:46.486 +05:30 [INF] Hosting environment: Development
+2026-07-19 17:34:46.486 +05:30 [INF] Content root path: /Users/abbas/RiderProjects/MyBooks/MyBooks
+2026-07-19 17:34:47.133 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.html - null null
+2026-07-19 17:34:47.252 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.html - 304 null null 127.3026ms
+2026-07-19 17:34:47.413 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - null null
+2026-07-19 17:34:47.413 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-19 17:34:47.415 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-19 17:34:47.416 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.css - null null
+2026-07-19 17:34:47.419 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-19 17:34:47.432 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 12.1265ms
+2026-07-19 17:34:47.470 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 57.2237ms
+2026-07-19 17:34:47.470 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui.css - 304 null null 63.4588ms
+2026-07-19 17:34:47.470 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.css - 304 null null 54.2087ms
+2026-07-19 17:34:47.481 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 74.252ms
+2026-07-19 17:34:47.493 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - null null
+2026-07-19 17:34:47.493 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/index.js - null null
+2026-07-19 17:34:47.495 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-standalone-preset.js - 304 null null 1.9719ms
+2026-07-19 17:34:47.495 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/index.js - 304 null null 2.1152ms
+2026-07-19 17:34:47.528 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - null null
+2026-07-19 17:34:47.528 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/swagger-ui-bundle.js - 304 null null 0.1846ms
+2026-07-19 17:34:48.134 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - null null
+2026-07-19 17:34:48.327 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5130/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 192.727ms

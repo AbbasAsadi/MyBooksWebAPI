@@ -1,5 +1,5 @@
 using MyBooks.Data.Models;
-using MyBooks.Data.Services.ViewModels;
+using MyBooks.Data.ViewModels;
 
 namespace MyBooks.Data.Services;
 

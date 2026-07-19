@@ -1,7 +1,8 @@
-using Microsoft.IdentityModel.Tokens;
+using System.Text.RegularExpressions;
 using MyBooks.Data.Models;
 using MyBooks.Data.Paging;
-using MyBooks.Data.Services.ViewModels;
+using MyBooks.Data.ViewModels;
+using MyBooks.Exception;
 
 namespace MyBooks.Data.Services;
 
@@ -9,6 +10,8 @@ public class PublisherService(AppDbContext context)
 {
     public Publisher AddPublisher(PublisherVM publisher)
     {
+        if (StringStartsWithNumber(publisher.Name))
+            throw new PublisherNameException("Name starts with Number", publisher.Name);
         var _publisher = new Publisher
         {
             Name = publisher.Name,
@@ -17,6 +20,11 @@ public class PublisherService(AppDbContext context)
         context.SaveChanges();
 
         return _publisher;
+    }
+
+    private bool StringStartsWithNumber(string input)
+    {
+        return Regex.IsMatch(input, @"^\d");
     }
 
     public Publisher? GetPublisherById(int publisherId) =>
@@ -44,9 +52,13 @@ public class PublisherService(AppDbContext context)
             context.Publishers.Remove(publisher);
             context.SaveChanges();
         }
+        else
+        {
+            throw new System.Exception($"The Publisher with id {publisherId} not found");
+        }
     }
 
-    public List<Publisher> GetAllPublishers(string? sortBy, string? searchString, int page)
+    public List<Publisher> GetAllPublishers(string? sortBy, string? searchString, int? page)
     {
         var allPublisher = context.Publishers
             .OrderBy(publisher => publisher.Name)
@@ -70,14 +82,12 @@ public class PublisherService(AppDbContext context)
                 case "name-desc":
                     allPublisher = allPublisher.OrderByDescending(publisher => publisher.Name).ToList();
                     break;
-                default:
-                    break;
             }
         }
 
         // Paging
         const int pageSize = 5;
-        allPublisher = PaginatedList<Publisher>.Create(allPublisher.AsQueryable(), page, pageSize);
+        allPublisher = PaginatedList<Publisher>.Create(allPublisher.AsQueryable(), page ?? 1, pageSize);
 
         return allPublisher;
     }

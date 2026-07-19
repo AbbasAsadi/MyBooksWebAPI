@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MyBooks.Data.Services;
-using MyBooks.Data.Services.ViewModels;
+using MyBooks.Data.ViewModels;
 
 namespace MyBooks.Controller;
 
